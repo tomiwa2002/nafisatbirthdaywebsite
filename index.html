@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-[#2d0a1f] m-0 p-0 overflow-x-hidden">
+    <div id="overlay"  class="bg-gradient-to-tr from-pink-300 via-rose-400 to-purple-500 h-70 w-95 mx-auto lg:mt-30 mt-50 rounded-[30px] ">
+        <div class="mt-20 pt-10">
+            <img src="./11.jpg" alt="" class="w-25 h-25 rounded-full mx-auto" >
+        </div>
+        <div class="mx-auto pl-19 pt-8">
+            <button type="button" class="text-white border-2 border-neutral-300 border-dotted py-2 px-3 rounded-[20px] tracking-widest font-bold animate-bounce" id="suprisebtn">Click to see a suprise💖</button>
+            
+        </div>
+
+        <!-- <div class="mx-auto pl-35 pt-2">
+            <button type="button" class=" border-2 border-pink-200 border-dotted py-2 px-4 mb-10 rounded-[20px] tracking-widest text-xs text-pink-300 hover:text-pink-700 hover:font-bold hover:bg-neutral-400 outline:focus-blue-600">🌟June 14</button>
+            
+        </div> -->
+        <div class="w-[100%] mx-auto pl-15 pt-2">
+            <button id="countdown-display" class=" border-2 border-pink-200 border-dotted py-2 px-4 mb-10 rounded-[20px] tracking-widest text-xs text-white hover:text-pink-900 hover:font-bold hover:bg-neutral-400 font-bold"></button>
+        </div>
+        <div>
+            <audio src="./Simi-Happy-Birthday.mp3" loop id="bgmusic"></audio>
+        </div>
+    </div>
+
+    <div id="content" class="lg:grid lg:grid-cols-3 lg:gap-x-3 bg-gradient-to-tr from-pink-300 via-rose-800 to-purple-400">
+
+    </div>
+
+    <div id="capcut" class=" bg-gradient-to-tr from-pink-300 via-rose-800 to-purple-400">
+
+    </div>
+    <div id="footer" class="bg-blue-950 ">
+
+    </div>
+    
+
+    <script>
+        let Overlay = document.getElementById("overlay");
+        let btn = document.getElementById("suprisebtn");
+        let gallery = document.getElementById("content");
+        let music = document.getElementById("bgmusic");
+        let capcut = document.getElementById("capcut");
+        let footer = document.getElementById("footer");
+
+        btn.addEventListener("click", () => {
+            music.play();
+
+            overlay.style.display = "none"
+
+            let photos = [
+                {
+                    image: "./1.jpg",
+                    caption:"Happy birthday to my dark skin gal❤😘"
+                },
+                {
+                    image: "./2.jpg",
+                    caption:"You are such a wonderful girl that needs to be celebrated🥰🎈" 
+                },
+                {
+                    image: "./3.jpg",
+                    caption:"Her dad's daughter,we are sending you lot of loves as you turn a yaer older👩‍👩‍👦" 
+                },
+                {
+                    image: "./4.jpg",
+                    caption:"Growing into a beautiful daughter everyday, Princess👯‍♂️🤩" 
+                },
+                {
+                    image: "./5.jpg",
+                    caption:"Always proud to call you a sister,I love you darling😂😊" 
+                },
+                {
+                    image: "./6.jpg",
+                    caption:"keep smiling and chasing your dream 🤞✌✔💯💯" 
+                },
+                {
+                    image: "./7.jpg",
+                    caption:"Forever proud of our nurse 'Nurse alabere'🤞✌✔💯💯" 
+                },
+                {
+                    image: "./8.jpg",
+                    caption:"I'm so blessed to have this wonderful girl as my sweetheart,wishing you a year full of grace and blessing💝❣" 
+                },
+                {
+                    image: "./9.jpg",
+                    caption:"Small girl with big God,Happy womb escape💌💌💗💖" 
+                },                
+                {
+                    image: "./10.jpg",
+                    caption:"My wonderful beautiful lil sis,quite,calm,gentle,intelligent💌💌💗💖" 
+                },                
+                {
+                    image: "./11.jpg",
+                    caption:"Grow old and get smaller💌💌💗💖" 
+                },                
+                {
+                    image: "./12.jpg",
+                    caption:"The beautiful,to be certified NURSE💌💌💗💖" 
+                },                
+
+            ];
+            photos.forEach(photo => {
+                let card = document.createElement("div");
+                let img = document.createElement("img");
+                img.src = photo.image;
+                img.className = "h-100 rounded-lg mx-auto w-40px hover:scale-110 pt-5";
+
+                //caption
+                let caption = document.createElement("p");
+                caption.textContent = photo.caption;
+                caption.className = "text-center mt-5 text-white pb-5";
+
+                card.append(img);
+                card.append(caption);
+
+                content.appendChild(card)
+            });
+
+            let container = document.createElement("div");
+            let video = document.createElement("video");
+            video.src = "./VID-20260608-WA0135.mp4";
+            video.controls = "true";
+            //video.autoplay = "false";
+            //video.muted = "true";
+            video.className = "object-contain w-full h-screen pt-7"
+            
+            let cap = document.createElement("p");
+            cap.textContent = "A happy birthday my amazing junior sister! Having you in my life is one of the greatest blessings I could ever ask for. From beautiful smle of your kind heart,you bring joy and happiness to everyone around you.Watching you grow into such a wonderful person has been an incredible journey, and I am so proud of everything you are becoming.  You may be my younger sister, but you have taught me so much about love,strenght and resilience.Today,I celebrate you, your dreams, your achievements, and the wonderful future ahead you. May this new year of your life be filled with laughter,success, good health, endless happiness, and countless beautiful memories. Keep shinning, keep believing in yourself, and never stop being the amazing person you are. HAPPY BIRTHDAY IBITUNDE, NAFISAT AJOKE💖💕💝🥰😘❤💋🎂";
+            cap.className = "pt-10 lg:w-150 mx-auto px-5  pb-10 text-white bg-clip-text text-transparent"
+
+            container.append(video);
+            container.append(cap);
+
+            capcut.appendChild(container);
+
+        video.addEventListener("play", () => bgmusic.pause());
+        video.addEventListener("pause", () => bgmusic.play());
+        video.addEventListener("ended", () => bgmusic.play());
+
+        let container2 = document.createElement("div");
+        let designed = document.createElement("p");
+        designed.textContent = "Crafted with ❤ by BIG SIS (TOMIWA, T.TECH)"
+        designed.className = "lg:w-[100%] mx-auto text-neutral-300 lg:pt-5 lg:pb-3 lg:pl-90 ml-8 text-xs py-4 pl-5"
+
+        container2.append(designed);
+        footer.appendChild(container2)
+
+        })
+
+
+        const countdowndisplay = document.getElementById("countdown-display");
+        countdowndate = new Date("2026-06-11").getTime();
+
+            const interval = setInterval(function() {
+                const now = new Date().getTime();
+                const diff = countdowndate - now;
+
+                if (diff < 0){
+                    clearInterval(interval);
+                    countdowndisplay.innerHTML = "Happy Birthday Nafisat Ajoke 💓💗";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60 ));
+                const seconds = Math.floor((diff % (1000 * 60 )) / 1000);
+
+                let s = seconds > 9 ? seconds : "0"+seconds;
+                let d = days > 9 ? days : "0"+days;
+                let h = hours > 9 ? hours : "0"+hours;
+
+                countdowndisplay.innerHTML = `${d} Days: ${h} Hours : ${minutes} Mins : ${s} Sec`
+            }, 1000);
+
+
+
+    </script>
+
+</body>
+</html>
